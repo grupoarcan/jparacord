@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO & Meta Tags -->
+    <title>JParacord | Equipamento Tático & Símbolos de Unidade</title>
+    <meta name="description" content="JParacord: Equipamentos táticos forjados por operador de elite. Bandoleiras, Colares e EDC de alta resistência.">
+    <meta name="keywords" content="Paracord, Tático, PMPE, CIOSAC, BEPI, COESP, BOPE, Bandoleira, Militar">
+    <meta name="author" content="JParacord">
+    <meta property="og:title" content="JParacord - Forjado na Missão">
+    <meta property="og:image" content="https://i.imgur.com/FJuQF4P.jpeg">
+    <meta property="og:type" content="website">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Black+Ops+One&family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Configurações Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        tactical: {
+                            black: '#0a0a0a',       
+                            dark: '#141414',        
+                            card: '#1f1f1f',        
+                            khaki: '#C19A6B',
+                            brown: '#5D4037',
+                            green: '#1E3F2B',
+                            red: '#8B0000',
+                            gold: '#FFD700',
+                            skull: '#E5E5E5'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif'],
+                        military: ['Black Ops One', 'cursive'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.8s ease-out',
+                        'target-pulse': 'targetPulse 5s ease-in-out forwards',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        targetPulse: {
+                            '0%': { borderColor: 'rgba(193, 154, 107, 0.2)', boxShadow: 'none', transform: 'scale(1)' },
+                            '10%, 90%': { borderColor: '#C19A6B', boxShadow: '0 0 40px rgba(193, 154, 107, 0.8), inset 0 0 20px rgba(193, 154, 107, 0.4)', transform: 'scale(1.02)' },
+                            '100%': { borderColor: 'rgba(193, 154, 107, 0.2)', boxShadow: 'none', transform: 'scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- CSS Personalizado -->
+    <style>
+        .smooth-scroll { scroll-behavior: smooth; }
+        .no-scroll { overflow: hidden; }
+        .filter-btn.active { background-color: #C19A6B; color: black; border-color: #C19A6B; }
+        
+        /* Carousel Styles */
+        .hero-carousel-img {
+            position: absolute; inset: 0; width: 100%; height: 100%;
+            object-fit: cover; object-position: top center; opacity: 0;
+            transition: opacity 1s ease-in-out; z-index: 1;
+        }
+        .img-contain-center { object-fit: contain; object-position: center; background-color: #0a0a0a; }
+        .img-cover-center { object-fit: cover; object-position: top center; }
+        .hero-carousel-img.active { opacity: 1; z-index: 2; }
+        
+        .product-carousel-img {
+            position: absolute; inset: 0; width: 100%; height: 100%;
+            object-fit: cover; opacity: 0; transition: opacity 0.5s ease-in-out;
+        }
+        .product-carousel-img.active { opacity: 1; }
+        
+        /* Zoom específico */
+        .zoom-focus { transform: scale(1.5); }
+        
+        /* Classe de destaque para o Deep Linking */
+        .target-highlight {
+            animation: targetPulse 5s ease-in-out forwards;
+            border-width: 3px !important;
+            z-index: 20;
+            position: relative;
+        }
+    </style>
+</head>
+<body class="bg-tactical-black text-gray-200 font-sans smooth-scroll antialiased selection:bg-tactical-khaki selection:text-black">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 bg-tactical-black/95 border-b border-white/10 backdrop-blur-md shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <div class="flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <i class="fas fa-skull text-tactical-khaki text-xl md:text-2xl"></i>
+                    <span class="font-military text-xl md:text-3xl text-white tracking-wider">
+                        J<span class="text-tactical-khaki">PARACORD</span>
+                    </span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-6">
+                        <a href="#biografia" class="hover:text-tactical-khaki font-display font-medium tracking-wide transition">O OPERADOR</a>
+                        <a href="#catalogo" class="bg-tactical-green hover:bg-green-800 text-white px-5 py-2 rounded font-bold border border-tactical-khaki/20 transition shadow-lg shadow-tactical-green/20">
+                            <i class="fas fa-clipboard-list mr-2"></i>ORÇAMENTO
+                        </a>
+                    </div>
+                </div>
+                <div class="-mr-2 flex md:hidden">
+                    <a href="#catalogo" class="text-tactical-khaki border border-tactical-khaki px-3 py-1 rounded font-display text-xs tracking-widest uppercase">Ver Itens</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Modal de Zoom (IMAGEM) -->
+    <div id="image-modal" class="fixed inset-0 z-[100] bg-black/95 hidden flex items-center justify-center p-4 backdrop-blur-sm opacity-0 transition-opacity duration-300" onclick="closeModal()">
+        <div class="relative w-full max-w-4xl flex flex-col items-center" onclick="event.stopPropagation()">
+             <button onclick="closeModal()" class="absolute -top-12 right-0 md:-right-4 text-gray-400 hover:text-white text-4xl transition z-50"><i class="fas fa-times"></i></button>
+             
+             <!-- Setas -->
+             <button id="modal-prev" class="absolute left-0 top-1/2 -translate-y-1/2 text-white/70 hover:text-white text-5xl p-2 z-50 hover:bg-black/30 h-full transition hidden md:block" onclick="changeModalImage(-1)"><i class="fas fa-chevron-left drop-shadow-lg"></i></button>
+             <button id="modal-next" class="absolute right-0 top-1/2 -translate-y-1/2 text-white/70 hover:text-white text-5xl p-2 z-50 hover:bg-black/30 h-full transition hidden md:block" onclick="changeModalImage(1)"><i class="fas fa-chevron-right drop-shadow-lg"></i></button>
+             
+             <!-- Mobile Setas -->
+             <button id="modal-prev-mob" class="md:hidden absolute left-0 top-1/2 -translate-y-1/2 text-white text-3xl p-4 bg-black/20 z-50 rounded-r" onclick="changeModalImage(-1)"><i class="fas fa-chevron-left"></i></button>
+             <button id="modal-next-mob" class="md:hidden absolute right-0 top-1/2 -translate-y-1/2 text-white text-3xl p-4 bg-black/20 z-50 rounded-l" onclick="changeModalImage(1)"><i class="fas fa-chevron-right"></i></button>
+
+             <div class="rounded-lg border border-tactical-khaki/30 shadow-[0_0_50px_rgba(0,0,0,0.8)] overflow-hidden flex items-center justify-center bg-black/50">
+                 <img id="modal-img" src="" class="max-h-[70vh] w-auto object-contain animate-fade-in transition-transform duration-300" alt="Zoom">
+             </div>
+             <div id="modal-counter" class="text-gray-400 text-xs mt-2 font-display tracking-widest hidden"></div>
+             <h3 id="modal-title" class="text-white font-military text-xl md:text-3xl mt-4 tracking-wide text-center uppercase text-shadow"></h3>
+             <p class="text-tactical-khaki text-sm mt-1 font-display tracking-widest uppercase">Toque fora para fechar</p>
+        </div>
+    </div>
+
+    <!-- Modal do BORNAL (Carrinho) -->
+    <div id="bornal-modal" class="fixed inset-0 z-[90] bg-black/95 hidden flex flex-col justify-end md:justify-center items-center p-0 md:p-4 backdrop-blur-md opacity-0 transition-opacity duration-300" onclick="closeBornal()">
+        <div class="bg-tactical-card w-full md:w-[500px] h-[80vh] md:h-auto md:max-h-[80vh] rounded-t-2xl md:rounded-2xl border border-tactical-khaki/30 shadow-2xl flex flex-col overflow-hidden" onclick="event.stopPropagation()">
+            <div class="p-4 bg-tactical-dark border-b border-white/10 flex justify-between items-center">
+                <h2 class="text-white font-military text-2xl tracking-wide flex items-center gap-2"><i class="fas fa-briefcase text-tactical-khaki"></i> SEU BORNAL</h2>
+                <button onclick="closeBornal()" class="text-gray-400 hover:text-white text-2xl"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="bornal-items" class="flex-1 overflow-y-auto p-4 space-y-4"></div>
+            <div class="p-4 bg-tactical-dark border-t border-white/10">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-gray-400 text-sm">Total de Itens:</span>
+                    <span id="bornal-total-count" class="text-white font-bold text-xl">0</span>
+                </div>
+                <button onclick="checkoutWhatsApp()" class="w-full bg-green-700 hover:bg-green-600 text-white font-bold py-4 rounded transition flex items-center justify-center gap-2 shadow-lg border border-white/10 uppercase tracking-wider"><i class="fab fa-whatsapp text-2xl"></i> CONFIRMAR MISSÃO</button>
+                <p class="text-center text-xs text-gray-500 mt-2">Você será redirecionado para o WhatsApp</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SEÇÃO HERO / BIOGRAFIA -->
+    <section id="biografia" class="relative pt-16 md:pt-20 min-h-screen md:min-h-[85vh] flex flex-col md:flex-row bg-tactical-black overflow-hidden">
+        <div class="w-full md:w-1/2 h-[50vh] md:h-auto relative overflow-hidden border-b md:border-b-0 md:border-r border-tactical-khaki/20">
+            <div class="absolute inset-0 bg-gradient-to-t from-tactical-black via-transparent to-transparent z-10 md:bg-gradient-to-r"></div>
+            <div id="hero-carousel" class="w-full h-full bg-black">
+                <img src="https://i.imgur.com/pfR7HW3.jpeg" class="hero-carousel-img img-contain-center active" alt="Operador JParacord ID">
+                <img src="https://i.imgur.com/FJuQF4P.jpeg" class="hero-carousel-img img-cover-center" alt="Op 1">
+                <img src="https://i.imgur.com/ZT7Sy57.jpeg" class="hero-carousel-img img-cover-center" alt="Op 2">
+                <img src="https://i.imgur.com/rU1XTc0.jpeg" class="hero-carousel-img img-cover-center" alt="Caveira Boi">
+                <img src="https://i.imgur.com/XKDUq4C.jpeg" class="hero-carousel-img img-cover-center" alt="Caveira Tática">
+            </div>
+            <div class="absolute bottom-6 left-6 z-20 bg-black/70 backdrop-blur-sm border-l-4 border-tactical-khaki px-4 py-2">
+                <p class="text-tactical-khaki font-military text-lg tracking-wider">OPERADOR REAL</p>
+                <p class="text-gray-300 text-xs uppercase tracking-widest">Forjado no combate</p>
+            </div>
+        </div>
+
+        <div class="w-full md:w-1/2 flex flex-col justify-center p-6 md:p-12 lg:p-16 bg-tactical-dark relative">
+            <div class="animate-fade-in relative z-10">
+                <h1 class="font-military text-4xl md:text-5xl lg:text-6xl text-white mb-6 leading-tight">
+                    J. <span class="text-transparent bg-clip-text bg-gradient-to-r from-tactical-khaki to-yellow-700">|</span> A FORJA DO GUERREIRO
+                </h1>
+                <div class="space-y-5 text-gray-400 font-sans leading-relaxed text-sm md:text-base text-justify">
+                    <p>A <strong class="text-white">J PARACORD</strong> não nasceu em uma oficina de artesanato. Ela nasceu no terreno, forjada por anos de doutrina, suor e pólvora.</p>
+                    <p>Minha trajetória começou ainda na juventude, nas fileiras da <strong class="text-tactical-khaki">Força Aérea Brasileira (FAB)</strong>. Foi lá, integrando o <strong class="text-white">Pelotão de Pronto Emprego (PELOPES)</strong>, que tive meu primeiro contato com a elite.</p>
+                    <p>Busquei a especialização na rusticidade absoluta do Sertão Pernambucano, formando-me no <strong class="text-tactical-khaki">CIOSAC (BEPI)</strong>. Ali, na maior tropa de intervenção rural do mundo, aprendi que o guerreiro de Caatinga não apenas sobrevive, ele domina.</p>
+                    <p>O ciclo se fechou com a busca pela excelência máxima tática: o <strong class="text-white">COESP</strong> em Alagoas. Ao concluir o Curso de Operações Especiais, conquistei a <strong class="text-tactical-skull">"Caveira"</strong>.</p>
+                    <div class="py-4 border-l-2 border-tactical-khaki pl-4 my-4 bg-white/5 rounded-r">
+                        <p class="font-display font-bold text-white text-lg italic">FAB (Pronto Emprego) <i class="fas fa-arrow-right text-tactical-khaki mx-2"></i> CIOSAC (Sertão) <i class="fas fa-arrow-right text-tactical-khaki mx-2"></i> COESP (Op. Especiais)</p>
+                    </div>
+                    <p class="font-bold text-white text-lg mt-4">Isso é J PARACORD. Forjado por quem é, para quem é.</p>
+                </div>
+                <div class="mt-8 flex gap-4">
+                    <a href="#catalogo" class="bg-tactical-khaki text-black font-display font-bold px-8 py-3 rounded shadow hover:bg-white transition uppercase tracking-wide">Ver Arsenal</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INSTRUÇÕES DA MISSÃO -->
+    <section class="bg-tactical-card border-y border-white/5 py-6">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-around items-center gap-6 text-center">
+            <div class="flex flex-col items-center">
+                <div class="w-10 h-10 rounded-full bg-tactical-khaki text-black flex items-center justify-center font-bold text-xl mb-2">1</div>
+                <h4 class="text-white font-display uppercase tracking-wider text-sm">Identifique o Alvo</h4>
+                <p class="text-gray-500 text-xs">Navegue e escolha seu equipamento.</p>
+            </div>
+            <div class="hidden md:block h-px w-20 bg-white/10"></div>
+            <div class="flex flex-col items-center">
+                <div class="w-10 h-10 rounded-full bg-tactical-green text-white flex items-center justify-center font-bold text-xl mb-2">2</div>
+                <h4 class="text-white font-display uppercase tracking-wider text-sm">Encha o Bornal</h4>
+                <p class="text-gray-500 text-xs">Adicione os itens ao seu bornal (carrinho).</p>
+            </div>
+            <div class="hidden md:block h-px w-20 bg-white/10"></div>
+            <div class="flex flex-col items-center">
+                <div class="w-10 h-10 rounded-full bg-tactical-red text-white flex items-center justify-center font-bold text-xl mb-2">3</div>
+                <h4 class="text-white font-display uppercase tracking-wider text-sm">Solicite Apoio</h4>
+                <p class="text-gray-500 text-xs">Envie a lista para o WhatsApp para cotação.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catálogo -->
+    <section id="catalogo" class="py-16 md:py-24 bg-tactical-black relative border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-8 md:mb-12">
+                <span class="bg-tactical-brown/30 text-tactical-khaki px-3 py-1 rounded text-xs font-bold tracking-widest uppercase border border-tactical-khaki/20">Arsenal Disponível</span>
+                <h2 class="font-military text-3xl md:text-5xl text-white mt-4">ESCOLHA SEU LOADOUT</h2>
+            </div>
+
+            <!-- Filtros -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12 sticky top-16 md:top-20 z-30 bg-tactical-black/90 py-4 backdrop-blur border-b border-white/5">
+                <button onclick="filterProducts('all')" class="filter-btn active px-4 py-2 rounded border border-white/20 text-gray-400 hover:text-white hover:border-tactical-khaki font-bold text-xs md:text-sm uppercase tracking-wider transition">Todos</button>
+                <button onclick="filterProducts('Equip. Tático')" class="filter-btn px-4 py-2 rounded border border-white/20 text-gray-400 hover:text-white hover:border-tactical-khaki font-bold text-xs md:text-sm uppercase tracking-wider transition">Equip. Tático</button>
+                <button onclick="filterProducts('Colar Tático')" class="filter-btn px-4 py-2 rounded border border-white/20 text-gray-400 hover:text-white hover:border-tactical-khaki font-bold text-xs md:text-sm uppercase tracking-wider transition">Colar Tático</button>
+                <button onclick="filterProducts('Pulseira Tática')" class="filter-btn px-4 py-2 rounded border border-white/20 text-gray-400 hover:text-white hover:border-tactical-khaki font-bold text-xs md:text-sm uppercase tracking-wider transition">Pulseira Tática</button>
+                <button onclick="filterProducts('Chaveiros')" class="filter-btn px-4 py-2 rounded border border-white/20 text-gray-400 hover:text-white hover:border-tactical-khaki font-bold text-xs md:text-sm uppercase tracking-wider transition">Chaveiros</button>
+            </div>
+
+            <!-- Grid -->
+            <div id="catalog-content"></div>
+        </div>
+    </section>
+
+    <!-- CTAs REDES SOCIAIS -->
+    <section class="bg-tactical-card py-16 border-t border-white/10">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h3 class="font-military text-3xl text-white mb-8 tracking-wide">COMUNICAÇÃO E MÍDIA</h3>
+            <div class="flex flex-col md:flex-row justify-center gap-6">
+                <a href="https://instagram.com/arte.jparacord" target="_blank" class="flex items-center justify-center gap-3 bg-gradient-to-r from-purple-900 to-pink-900 hover:from-purple-800 hover:to-pink-800 text-white font-bold py-4 px-8 rounded shadow-lg border border-white/10 transition transform hover:scale-105">
+                    <i class="fab fa-instagram text-3xl"></i>
+                    <div class="text-left"><p class="text-xs text-gray-300 uppercase">Siga a Arte</p><p class="text-lg leading-none">@arte.jparacord</p></div>
+                </a>
+                <a href="https://whatsapp.com/channel/0029Vb6hP00LCoWxCs2tRa3d" target="_blank" class="flex items-center justify-center gap-3 bg-gradient-to-r from-green-900 to-green-800 hover:from-green-800 hover:to-green-700 text-white font-bold py-4 px-8 rounded shadow-lg border border-white/10 transition transform hover:scale-105">
+                    <i class="fab fa-whatsapp text-3xl"></i>
+                    <div class="text-left"><p class="text-xs text-gray-300 uppercase">Canal VIP</p><p class="text-lg leading-none">Entre na Tropa</p></div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-tactical-dark border-t border-white/10 pt-16 pb-8 text-center">
+        <h3 class="font-military text-2xl md:text-3xl text-white mb-4">JPARACORD</h3>
+        <p class="text-gray-600 text-sm">© 2025 JParacord.</p>
+        <p class="text-gray-700 text-xs mt-2">Design Estratégico por <span class="text-tactical-khaki font-bold">Arcanjo</span>.</p>
+    </footer>
+
+    <!-- Barra de Orçamento -->
+    <div id="cart-bar" class="fixed bottom-4 left-4 right-4 md:left-auto md:right-8 md:bottom-8 bg-tactical-card text-white p-4 rounded border-l-4 border-tactical-khaki shadow-2xl transform translate-y-[150%] transition-transform duration-500 z-50 max-w-md w-full">
+        <div class="flex justify-between items-center mb-3">
+            <div><p class="font-display font-bold text-tactical-khaki tracking-wide text-sm md:text-base">BORNAL ABERTO</p><p class="text-xs text-gray-400">Revisar equipamentos</p></div>
+            <div class="text-right"><span id="cart-count" class="font-bold text-xl md:text-2xl text-white">0</span> <span class="text-[10px] md:text-sm text-gray-500 font-bold uppercase ml-1">UN</span></div>
+        </div>
+        <button onclick="openBornal()" class="w-full bg-tactical-khaki hover:bg-white text-black font-bold py-3 rounded transition flex items-center justify-center gap-2 shadow-lg border border-white/10 uppercase tracking-wider text-sm md:text-base"><i class="fas fa-box-open text-lg"></i> REVISAR BORNAL</button>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        const SITE_URL = "https://jparacord.com.br"; 
+
+        function startHeroCarousel() {
+            const heroImages = document.querySelectorAll('.hero-carousel-img');
+            if (heroImages.length <= 1) return;
+            let currentHeroIndex = 0;
+            setInterval(() => {
+                heroImages[currentHeroIndex].classList.remove('active');
+                currentHeroIndex = (currentHeroIndex + 1) % heroImages.length;
+                heroImages[currentHeroIndex].classList.add('active');
+            }, 3000);
+        }
+
+        const products = [
+            // EQUIP TÁTICO
+            {
+                id: "bandoleira-tatica", name: "BANDOLEIRA TÁTICA", fullName: "BANDOLEIRA TÁTICA PARACORD",
+                images: ["https://i.imgur.com/FJuQF4P.jpeg", "https://i.imgur.com/ZT7Sy57.jpeg", "https://i.imgur.com/w8T0i3x.jpeg", "https://i.imgur.com/1MMTltY.jpeg"],
+                slidesConfig: [null, null, "zoom-focus", null], desc: "Híbrida Polipropileno/Paracord.", tag: "Equipamento", tagColor: "bg-blue-900 text-white", category: "Equip. Tático", carouselSpeed: 2500
+            },
+            // COLARES 
+            { 
+                id: "colar-caveira-boi", name: "Caveira de Boi", fullName: "Colar Tático PARACORD Caveira de Boi", 
+                images: ["https://i.imgur.com/t5xTUUT.jpeg", "https://i.imgur.com/rU1XTc0.jpeg"], slidesConfig: [null, "scale-[3]"],
+                desc: "Sertão (BEPI/CIOSAC).", tag: "Sertão", tagColor: "bg-tactical-khaki text-black", category: "Colar Tático", carouselSpeed: 3000 
+            },
+            { 
+                id: "colar-caveira-oe", name: "Caveira Tática", fullName: "Colar Tático PARACORD Caveira", 
+                images: ["https://i.imgur.com/rSpKgbC.jpeg", "https://i.imgur.com/XKDUq4C.jpeg"], slidesConfig: [null, "scale-[3]"],
+                desc: "Op. Especiais (BOPE).", tag: "Caveira", tagColor: "bg-gray-200 text-black font-bold", category: "Colar Tático", carouselSpeed: 3000 
+            },
+            { 
+                id: "colar-raio", name: "Raio Imortal", fullName: "Colar Tático PARACORD Raio Imortal", 
+                images: ["https://i.imgur.com/YO8izZ5.jpeg", "https://i.imgur.com/xMoUTjF.jpeg"], slidesConfig: [null, "scale-[3]"],
+                desc: "Rádio Patrulha (BPRp).", tag: "Patrulha", tagColor: "bg-tactical-red text-white", category: "Colar Tático", carouselSpeed: 3000 
+            },
+            { 
+                id: "colar-aguia", name: "Águia ROCAM", fullName: "Colar Tático PARACORD Águia", 
+                images: ["https://i.imgur.com/fouqKd9.jpeg", "https://i.imgur.com/1Q4PaZ6.jpeg"], slidesConfig: [null, "scale-[3]"],
+                desc: "Águias (ROCAM).", tag: "ROCAM", tagColor: "bg-tactical-gold text-black", category: "Colar Tático", carouselSpeed: 3000 
+            },
+            { 
+                id: "colar-onca", name: "Onça (Selva)", fullName: "Colar Tático PARACORD Onça", 
+                images: ["https://i.imgur.com/f3Xgikk.jpeg", "https://i.imgur.com/opzIJvW.jpeg"], slidesConfig: [null, "scale-[3]"],
+                desc: "Guerra na Selva.", tag: "Selva", tagColor: "bg-tactical-green text-white", category: "Colar Tático", carouselSpeed: 3000 
+            },
+            
+            { id: "colar-capacete", name: "Capacete Choque", fullName: "Colar Tático PARACORD Capacete Choqueano", images: ["https://i.imgur.com/loQnvsC.jpeg", "https://i.imgur.com/rn0H7E0.jpeg", "https://i.imgur.com/85hYnXE.jpeg", "https://i.imgur.com/s8qcJHW.jpeg"], desc: "Batalhões de Choque.", tag: "Choque", tagColor: "bg-gray-700 text-white", category: "Colar Tático" },
+            
+            // PULSEIRAS
+            { id: "pulseira-caveira", name: "Pulseira Caveira", fullName: "Pulseira Tática 'Caveira' Justiceiro", images: ["https://i.imgur.com/4Q8krus.jpeg", "https://i.imgur.com/Jgj3CCc.jpeg"], desc: "Trançado Cobra King.", tag: "Caveira", tagColor: "bg-black text-white border border-gray-600", category: "Pulseira Tática" },
+            { id: "pulseira-fe", name: "Pulseira Fé", fullName: "PULSEIRA TÁTICA PARACORD - FÉ", images: ["https://i.imgur.com/akFC9hY.jpeg", "https://i.imgur.com/CVZz33Q.jpeg", "https://i.imgur.com/FFPbQQF.jpeg"], desc: "Trançado robusto.", tag: "Fé", tagColor: "bg-black text-white border border-gray-600", category: "Pulseira Tática" },
+            
+            // PULSEIRA TÁTICA UNIFICADA
+            { 
+                id: "pulseira-tatica-unificada", 
+                name: "Pulseira Tática", 
+                fullName: "PULSEIRA TÁTICA PARACORD", 
+                images: [
+                    "https://i.imgur.com/oXxlKak.jpeg", // Destaque
+                    "https://i.imgur.com/mOSqTHW.jpeg",
+                    "https://i.imgur.com/r0TSqv1.jpeg",
+                    "https://i.imgur.com/FLXjhzr.jpeg"
+                ], 
+                desc: "Modelos com Engate Rápido e Símbolos Especiais.", 
+                tag: "Tática", 
+                tagColor: "bg-orange-700 text-white", 
+                category: "Pulseira Tática", 
+                carouselSpeed: 3000 
+            },
+            
+            // CHAVEIROS
+            {
+                id: "chaveiro-especializada", name: "Chaveiro Especializada", fullName: "Chaveiro Tático - Especializada",
+                // ATUALIZADO: APENAS AS 2 NOVAS IMAGENS, SEM ZOOM
+                images: ["https://i.imgur.com/0DrssMb.jpeg", "https://i.imgur.com/XJQV8sh.jpeg"],
+                desc: "Símbolos de unidades especiais.", tag: "Especializada", tagColor: "bg-gray-700 text-white", category: "Chaveiros", 
+                zoomEffect: false, // DESATIVADO ZOOM
+                carouselSpeed: 3000
+            },
+            {
+                id: "chaveiro-avulso", name: "Chaveiro Avulso", fullName: "Chaveiro Tático - Avulso",
+                images: ["https://i.imgur.com/7yqaEUM.jpeg", "https://i.imgur.com/v0s3cL9.jpeg"],
+                desc: "Chaveiros táticos diversos.", tag: "EDC", tagColor: "bg-gray-500 text-white", category: "Chaveiros", zoomEffect: false, carouselSpeed: 3000
+            }
+        ];
+
+        const categoriesOrder = ["Equip. Tático", "Colar Tático", "Pulseira Tática", "Chaveiros"];
+        let cart = {};
+        let currentCategory = 'all';
+        let currentModalImages = [];
+        let currentModalIndex = 0;
+        let currentProductId = null;
+        let productCarouselIntervals = [];
+
+        function createCardHtml(product) {
+            let imageContent = '';
+            let clickAttr = `onclick="openModal('${product.id}')"`; 
+            let cursorClass = 'cursor-zoom-in';
+
+            if (product.images && product.images.length > 0) {
+                const speed = product.carouselSpeed || 2500;
+                // ZOOM GLOBAL para o carrossel (se zoomEffect=true)
+                const globalZoomStyle = product.zoomEffect ? 'scale-[2.5]' : '';
+                
+                imageContent = `
+                    <div class="carousel-container product-carousel" data-product-id="${product.id}" data-speed="${speed}">
+                        ${product.images.map((img, index) => {
+                            let slideSpecificClass = '';
+                            if (product.slidesConfig && product.slidesConfig[index]) {
+                                slideSpecificClass = product.slidesConfig[index]; 
+                            } else if (!product.zoomEffect && product.id === 'bandoleira-tatica' && index === 2) {
+                                slideSpecificClass = 'zoom-focus';
+                            }
+                            const activeClass = index === 0 ? 'active' : '';
+                            const finalZoomClass = globalZoomStyle || slideSpecificClass;
+                            return `<img src="${img}" alt="${product.name} view ${index + 1}" class="product-carousel-img ${activeClass} ${finalZoomClass}">`;
+                        }).join('')}
+                        <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none z-20"><i class="fas fa-images text-white text-2xl drop-shadow-lg"></i></div>
+                    </div>`;
+            } else {
+                const hasImage = product.image;
+                const zoomStyle = product.zoomEffect ? 'scale-[2.5] group-hover:scale-[2.6]' : 'group-hover:scale-110';
+                imageContent = hasImage ? `<img src="${product.image}" alt="${product.name}" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ${zoomStyle}"><div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none"><i class="fas fa-search-plus text-white text-2xl drop-shadow-lg"></i></div>` : `<div class="absolute inset-0 bg-black flex items-center justify-center"><i class="fas fa-shield-alt text-4xl text-gray-700"></i></div>`;
+            }
+
+            return `
+            <div id="prod-${product.id}" class="bg-tactical-card rounded border border-white/5 flex flex-col h-full group hover:border-tactical-khaki/50 transition duration-300 overflow-hidden shadow-lg relative animate-fade-in">
+                <button onclick="shareProduct('${product.id}'); event.stopPropagation();" class="absolute top-2 left-2 z-40 bg-green-600/80 hover:bg-green-500 text-white w-9 h-9 rounded flex items-center justify-center backdrop-blur transition border border-white/10" title="Compartilhar no WhatsApp"><i class="fab fa-whatsapp text-xl"></i></button>
+                <div class="relative h-40 md:h-64 overflow-hidden bg-black ${cursorClass}" ${clickAttr}>
+                    ${product.tag ? `<div class="absolute top-2 right-2 z-30 ${product.tagColor} text-[10px] md:text-xs font-bold px-2 py-1 rounded uppercase tracking-wide shadow-md pointer-events-none">${product.tag}</div>` : ''}
+                    ${imageContent}
+                </div>
+                <div class="p-3 md:p-5 flex-1 flex flex-col">
+                    <div class="w-6 md:w-10 h-1 bg-tactical-khaki mb-2"></div>
+                    <h3 class="text-sm md:text-lg font-display font-bold text-white uppercase tracking-wide leading-tight line-clamp-2 min-h-[2.5em]">${product.name}</h3>
+                    <p class="text-gray-500 text-xs md:text-sm mt-1 mb-3 flex-1 leading-relaxed line-clamp-2">${product.desc}</p>
+                    <div class="flex items-center justify-between mt-auto pt-2 border-t border-white/5">
+                        <div class="hidden md:block flex-col"><span class="text-[10px] text-gray-500 uppercase tracking-wider">Cotação</span><span class="text-tactical-khaki font-bold text-[10px] uppercase">Sob Consulta</span></div>
+                        <div class="flex w-full md:w-auto items-center justify-between bg-black/50 rounded border border-white/10 overflow-hidden">
+                            <button onclick="updateQty('${product.id}', -1)" class="w-8 h-8 md:w-10 md:h-10 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/5 transition font-bold">-</button>
+                            <span id="qty-${product.id}" class="w-6 md:w-8 text-center text-xs md:text-sm font-bold text-white select-none">${cart[product.id] || 0}</span>
+                            <button onclick="updateQty('${product.id}', 1)" class="w-8 h-8 md:w-10 md:h-10 flex items-center justify-center text-tactical-khaki hover:text-white hover:bg-tactical-khaki/20 transition font-bold">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>`;
+        }
+
+        function renderProducts() {
+            const container = document.getElementById('catalog-content');
+            container.innerHTML = '';
+            if (currentCategory === 'all') {
+                categoriesOrder.forEach(category => {
+                    const catProducts = products.filter(p => p.category === category);
+                    if (catProducts.length > 0) {
+                        container.innerHTML += `
+                            <div class="col-span-full mt-10 mb-6 flex items-center gap-4 animate-fade-in">
+                                <div class="h-px bg-tactical-khaki/30 flex-1"></div>
+                                <h3 class="text-2xl md:text-3xl font-military text-tactical-khaki tracking-widest uppercase flex items-center gap-2"><i class="fas fa-crosshairs text-sm text-tactical-green"></i> ${category.toUpperCase()}</h3>
+                                <div class="h-px bg-tactical-khaki/30 flex-1"></div>
+                            </div>
+                            <div class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-8 mb-12">${catProducts.map(p => createCardHtml(p)).join('')}</div>`;
+                    }
+                });
+            } else {
+                const filteredProducts = products.filter(p => p.category === currentCategory);
+                container.innerHTML = filteredProducts.length === 0 ? '<div class="text-center py-10 text-gray-500">Nenhum item nesta categoria.</div>' : `<div class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-8 animate-fade-in">${filteredProducts.map(p => createCardHtml(p)).join('')}</div>`;
+            }
+            startProductCarousels();
+        }
+
+        function startProductCarousels() {
+            productCarouselIntervals.forEach(clearInterval);
+            productCarouselIntervals = [];
+            const carousels = document.querySelectorAll('.product-carousel');
+            carousels.forEach(carousel => {
+                const images = carousel.querySelectorAll('.product-carousel-img');
+                if(images.length <= 1) return;
+                const speed = parseInt(carousel.dataset.speed) || 2500;
+                let currentIndex = 0;
+                const interval = setInterval(() => {
+                    images[currentIndex].classList.remove('active');
+                    currentIndex = (currentIndex + 1) % images.length;
+                    images[currentIndex].classList.add('active');
+                }, speed);
+                productCarouselIntervals.push(interval);
+            });
+        }
+
+        function filterProducts(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                const isMatch = (cat === 'all' && btn.innerText === 'TODOS') || btn.innerText.toUpperCase() === cat.toUpperCase();
+                isMatch ? btn.classList.add('active') : btn.classList.remove('active');
+            });
+            renderProducts();
+        }
+
+        // --- MODAL ZOOM ---
+        function openModal(id) {
+            const product = products.find(p => p.id === id);
+            if(!product) return;
+            const modal = document.getElementById('image-modal');
+            const imgEl = document.getElementById('modal-img');
+            document.getElementById('modal-title').innerHTML = product.fullName;
+            currentModalImages = (product.images && product.images.length > 0) ? product.images : [product.image];
+            currentProductId = id; // Store ID for logic
+            
+            // Set initial state based on slide 0
+            updateModalImage();
+            
+            const hasMulti = currentModalImages.length > 1;
+            ['modal-prev','modal-next','modal-prev-mob','modal-next-mob','modal-counter'].forEach(eid => {
+                document.getElementById(eid).classList.toggle('hidden', !hasMulti);
+                if(hasMulti && (eid === 'modal-prev' || eid === 'modal-next')) document.getElementById(eid).classList.remove('md:hidden');
+            });
+            modal.classList.remove('hidden');
+            setTimeout(() => modal.classList.remove('opacity-0'), 10);
+            document.body.classList.add('no-scroll');
+        }
+
+        function changeModalImage(dir) {
+            event.stopPropagation();
+            currentModalIndex += dir;
+            if(currentModalIndex >= currentModalImages.length) currentModalIndex = 0;
+            if(currentModalIndex < 0) currentModalIndex = currentModalImages.length - 1;
+            updateModalImage();
+        }
+
+        function updateModalImage() {
+            const imgEl = document.getElementById('modal-img');
+            const product = products.find(p => p.id === currentProductId);
+            
+            imgEl.style.opacity = '0.5';
+            setTimeout(() => { 
+                imgEl.src = currentModalImages[currentModalIndex]; 
+                
+                // ZOOM LOGIC IN MODAL
+                imgEl.classList.remove('scale-[2.5]', 'scale-[3]');
+                if (product) {
+                    if (product.zoomEffect) {
+                        imgEl.classList.add('scale-[2.5]');
+                    } else if (product.slidesConfig && product.slidesConfig[currentModalIndex]) {
+                        imgEl.classList.add(product.slidesConfig[currentModalIndex]); 
+                    }
+                }
+                
+                imgEl.style.opacity = '1'; 
+            }, 150);
+            
+            if(currentModalImages.length > 1) document.getElementById('modal-counter').innerText = `${currentModalIndex + 1} / ${currentModalImages.length}`;
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('image-modal');
+            modal.classList.add('opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.getElementById('modal-img').src = '';
+                document.getElementById('modal-img').classList.remove('scale-[2.5]', 'scale-[3]');
+            }, 300);
+            document.body.classList.remove('no-scroll');
+        }
+
+        // --- CART ---
+        function updateQty(id, change) {
+            if(!cart[id]) cart[id] = 0;
+            cart[id] += change;
+            if(cart[id] < 0) cart[id] = 0;
+            const el = document.getElementById(`qty-${id}`);
+            if(el) el.innerText = cart[id];
+            renderBornalItems();
+            updateCartBar();
+        }
+
+        function updateCartBar() {
+            let total = 0, hasItems = false;
+            for(let key in cart) { total += cart[key]; if(cart[key]>0) hasItems=true; }
+            document.getElementById('cart-count').innerText = total;
+            document.getElementById('bornal-total-count').innerText = total;
+            const bar = document.getElementById('cart-bar');
+            hasItems ? bar.classList.remove('translate-y-[150%]') : bar.classList.add('translate-y-[150%]');
+        }
+
+        function openBornal() {
+            renderBornalItems();
+            const modal = document.getElementById('bornal-modal');
+            modal.classList.remove('hidden');
+            setTimeout(() => modal.classList.remove('opacity-0'), 10);
+            document.body.classList.add('no-scroll');
+        }
+
+        function closeBornal() {
+            const modal = document.getElementById('bornal-modal');
+            modal.classList.add('opacity-0');
+            setTimeout(() => modal.classList.add('hidden'), 300);
+            document.body.classList.remove('no-scroll');
+        }
+
+        function renderBornalItems() {
+            const container = document.getElementById('bornal-items');
+            container.innerHTML = '';
+            let hasItems = false;
+            for(let id in cart) {
+                if(cart[id] > 0) {
+                    hasItems = true;
+                    const p = products.find(prod => prod.id == id);
+                    const img = (p.images && p.images.length > 0) ? p.images[0] : p.image;
+                    container.innerHTML += `
+                        <div class="flex items-center gap-4 bg-black/40 p-3 rounded border border-white/5">
+                            <img src="${img}" class="w-16 h-16 object-cover rounded border border-white/10">
+                            <div class="flex-1">
+                                <h4 class="text-white font-bold text-sm">${p.name}</h4>
+                                <p class="text-gray-500 text-xs">${p.tag}</p>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <button onclick="updateQty('${id}', -1)" class="w-8 h-8 rounded bg-white/10 text-white hover:bg-white/20">-</button>
+                                <span class="font-bold text-white">${cart[id]}</span>
+                                <button onclick="updateQty('${id}', 1)" class="w-8 h-8 rounded bg-tactical-khaki text-black font-bold hover:bg-white">+</button>
+                            </div>
+                        </div>`;
+                }
+            }
+            if(!hasItems) container.innerHTML = '<div class="text-center text-gray-500 mt-10">Seu bornal está vazio, guerreiro.</div>';
+        }
+
+        // --- SHARED FUNCTION ---
+        async function shareProduct(id) {
+            const p = products.find(prod => prod.id === id);
+            const cleanSiteUrl = SITE_URL.replace(/\/$/, "");
+            const productUrl = `${cleanSiteUrl}/#prod-${id}`;
+            const text = `${p.fullName}\n\nLink do Equipamento: ${productUrl}`;
+
+            if (navigator.share) {
+                try {
+                    let imgUrl = (p.images && p.images.length > 0) ? p.images[0] : p.image;
+                    const response = await fetch(imgUrl);
+                    const blob = await response.blob();
+                    const file = new File([blob], "equipamento.jpg", { type: "image/jpeg" });
+                    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                        await navigator.share({ files: [file], text: text });
+                    } else {
+                        await navigator.share({ title: p.fullName, text: text, url: productUrl });
+                    }
+                } catch (error) {
+                    const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
+                    window.open(whatsappUrl, '_blank');
+                }
+            } else {
+                const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
+                window.open(whatsappUrl, '_blank');
+            }
+        }
+
+        function checkoutWhatsApp() {
+            let msg = "*SOLICITAÇÃO DE ORÇAMENTO JPARACORD* 🦅💀\n\nOlá Guerreiro J, tenho interesse no seguinte Loadout:\n\n";
+            let hasItems = false;
+            const baseUrl = SITE_URL.replace(/\/$/, ""); 
+            for(let id in cart) {
+                if(cart[id] > 0) {
+                    const p = products.find(prod => prod.id == id);
+                    msg += `🔹 *${cart[id]}x ${p.fullName}*\n   🔗 Ver: ${baseUrl}/#prod-${id}\n`;
+                    hasItems = true;
+                }
+            }
+            if(!hasItems) return;
+            msg += `\n📍 *Gostaria de saber disponibilidade, valores e personalização.*`;
+            window.open(`https://wa.me/5581997679974?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function handleDeepLink() {
+            const processHash = () => {
+                if(window.location.hash && window.location.hash.startsWith('#prod-')) {
+                    const targetId = window.location.hash.substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    if(targetElement) {
+                        setTimeout(() => {
+                            targetElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            targetElement.classList.remove('target-highlight');
+                            void targetElement.offsetWidth;
+                            targetElement.classList.add('target-highlight');
+                            setTimeout(() => { targetElement.classList.remove('target-highlight'); }, 5000);
+                        }, 1000);
+                    }
+                }
+            };
+            processHash();
+            window.addEventListener('hashchange', processHash);
+        }
+
+        window.onload = () => { startHeroCarousel(); renderProducts(); handleDeepLink(); };
+    </script>
+</body>
+</html>
